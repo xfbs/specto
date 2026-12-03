@@ -12,7 +12,6 @@
   <a href="apps/desktop/README.md">Desktop</a> ·
   <a href="apps/android/README.md">Android</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
-  <a href="docs/TASKS.md">Plan</a> ·
   <a href="#translations">Help translate</a>
 </p>
 
@@ -80,7 +79,8 @@ testing.
 Both apps are usable as PDF viewers and light editors. What each one does is
 listed in its features file, for the [desktop](apps/desktop/FEATURES.md) and
 for [Android](apps/android/FEATURES.md). What changed in each release is in the
-[changelog](CHANGELOG.md), and the plan is in [Tasks](docs/TASKS.md).
+[changelog](CHANGELOG.md), and what is planned in the architecture's
+[Planned](docs/ARCHITECTURE.md#planned) section.
 
 ## Translations
 
@@ -135,7 +135,6 @@ The tests check saved files with qpdf where it is installed.
   pipeline, how the apps plug in
 - [Decisions](docs/DECISIONS.md): technology choices, the alternatives
   considered, and open questions
-- [Tasks](docs/TASKS.md): the task list, by milestone
 - [Specto Desktop Features](apps/desktop/FEATURES.md) and
   [Specto Android Features](apps/android/FEATURES.md): what each app does
 - [Changelog](CHANGELOG.md): what changed in each release

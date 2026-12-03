@@ -478,7 +478,7 @@ and the threads there](android.drawio.svg)
 
 ## Planned
 
-None of this exists yet. The tasks are in [TASKS.md](TASKS.md).
+None of this exists yet.
 
 - **Drafts on the desktop**, with the same store, and the saved signatures
   moved into its images.

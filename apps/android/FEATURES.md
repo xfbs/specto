@@ -2,7 +2,8 @@
 
 What the Android app currently does. Update this file in the same commit as any
 change to a feature. For testing these, see [TESTING.md](TESTING.md). What is
-planned but not built is in [docs/TASKS.md](../../docs/TASKS.md).
+planned but not built is in the
+[Planned](../../docs/ARCHITECTURE.md#planned) section of the architecture.
 
 The menu behind the three dots in the top bar is called the overflow menu (⋮)
 here.

@@ -8,8 +8,8 @@ body:
         Specto aims at what Preview on macOS does: reading, light editing of
         pages, markup and forms. Some things are out of scope for now, such as
         editing the text of a page, OCR or creating digital signatures. The
-        [task list](https://github.com/xfbs/specto/blob/main/docs/TASKS.md)
-        shows what is planned already.
+        [Planned](https://github.com/xfbs/specto/blob/main/docs/ARCHITECTURE.md#planned)
+        section of the architecture shows what is planned already.
   - type: dropdown
     id: app
     attributes:
