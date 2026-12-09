@@ -127,7 +127,7 @@ fn rejects_garbage() {
 #[test]
 fn opens_from_a_file_descriptor() {
     use std::os::fd::IntoRawFd;
-    let path = std::env::temp_dir().join(format!("specto-ffi-fd-{}.pdf", std::process::id()));
+    let path = std::env::temp_dir().join(format!("specto-android-fd-{}.pdf", std::process::id()));
     std::fs::write(&path, sample_pdf(3)).unwrap();
     let fd = std::fs::File::open(&path).unwrap().into_raw_fd();
     std::fs::remove_file(&path).unwrap();
@@ -944,7 +944,7 @@ fn saving_what_was_edited() {
     assert!(session.edit_state().modified);
 
     // Onto a file that was longer before: nothing of it is left behind.
-    let path = std::env::temp_dir().join(format!("specto-ffi-save-{}.pdf", std::process::id()));
+    let path = std::env::temp_dir().join(format!("specto-android-save-{}.pdf", std::process::id()));
     std::fs::write(&path, vec![b'x'; 100_000]).unwrap();
     let fd = std::fs::OpenOptions::new()
         .write(true)
@@ -952,7 +952,7 @@ fn saving_what_was_edited() {
         .unwrap()
         .into_raw_fd();
     // A copy on the side first: the document stays unsaved.
-    let copy = std::env::temp_dir().join(format!("specto-ffi-copy-{}.pdf", std::process::id()));
+    let copy = std::env::temp_dir().join(format!("specto-android-copy-{}.pdf", std::process::id()));
     let copy_fd = std::fs::File::create(&copy).unwrap().into_raw_fd();
     session.save_to_fd(copy_fd, false).unwrap();
     assert!(session.edit_state().modified);
@@ -1004,7 +1004,8 @@ fn saving_what_was_edited() {
     assert!(!saved.edit_state().modified);
 
     // For printing: the same document, and it counts for nothing.
-    let print = std::env::temp_dir().join(format!("specto-ffi-print-{}.pdf", std::process::id()));
+    let print =
+        std::env::temp_dir().join(format!("specto-android-print-{}.pdf", std::process::id()));
     let print_fd = std::fs::File::create(&print).unwrap().into_raw_fd();
     session.print_to_fd(print_fd).unwrap();
     let printed = std::fs::read(&print).unwrap();
@@ -1029,7 +1030,8 @@ fn saving_what_was_edited() {
     // An untidy file (no cross-reference table) is saved as a tidy one.
     let loose = ViewSession::open(sample_pdf(2), None, 64 << 20, listener.clone()).unwrap();
     assert!(loose.rotate_pages(vec![0], true));
-    let path = std::env::temp_dir().join(format!("specto-ffi-loose-{}.pdf", std::process::id()));
+    let path =
+        std::env::temp_dir().join(format!("specto-android-loose-{}.pdf", std::process::id()));
     let fd = std::fs::File::create(&path).unwrap().into_raw_fd();
     loose.save_to_fd(fd, true).unwrap();
     let written = std::fs::read(&path).unwrap();
@@ -1967,7 +1969,8 @@ fn marking_text() {
 
     // Saved, they are in the file, which then draws them itself.
     use std::os::fd::IntoRawFd;
-    let path = std::env::temp_dir().join(format!("specto-ffi-marks-{}.pdf", std::process::id()));
+    let path =
+        std::env::temp_dir().join(format!("specto-android-marks-{}.pdf", std::process::id()));
     let fd = std::fs::File::create(&path).unwrap().into_raw_fd();
     session.save_to_fd(fd, true).unwrap();
     let written = std::fs::read(&path).unwrap();
@@ -1992,8 +1995,8 @@ fn marking_text() {
     assert!(saved.pick_annotation_at(hello.0, hello.1));
 }
 
-/// `fixtures/frame.bin` is what Rust writes for [`fixture_frame`] and what the Kotlin decoder is
-/// tested with, so the two can't drift apart unnoticed.
+/// `test/fixtures/frame.bin` is what Rust writes for [`fixture_frame`] and what the Kotlin decoder
+/// is tested with, so the two can't drift apart unnoticed.
 ///
 /// After a deliberate change to the layout, update `ViewFrame.decode` and rerun with
 /// `SPECTO_UPDATE_FIXTURES=1`.
@@ -2002,7 +2005,7 @@ fn marking_text() {
 fn frame_fixture_is_current() {
     let mut bytes = Vec::new();
     hot::encode_frame(&fixture_frame(), &mut bytes);
-    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("fixtures/frame.bin");
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("test/fixtures/frame.bin");
     if std::env::var_os("SPECTO_UPDATE_FIXTURES").is_some() {
         std::fs::write(&path, &bytes).unwrap();
     }
@@ -2068,7 +2071,7 @@ fn hot_path_matches_the_uniffi_one() {
 
 #[test]
 fn a_draft_outlives_the_session() {
-    let dir = std::env::temp_dir().join(format!("specto-ffi-drafts-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("specto-android-drafts-{}", std::process::id()));
     let store = DraftStore::open(dir.to_string_lossy().into_owned()).unwrap();
     let (tx, _rx) = mpsc::channel();
     let listener = Arc::new(Listener(Mutex::new(tx)));
@@ -2109,7 +2112,8 @@ fn a_draft_outlives_the_session() {
 fn a_draft_after_saving_over_the_file_keeps_the_file_it_counts_from() {
     use std::os::fd::IntoRawFd;
 
-    let dir = std::env::temp_dir().join(format!("specto-ffi-saved-over-{}", std::process::id()));
+    let dir =
+        std::env::temp_dir().join(format!("specto-android-saved-over-{}", std::process::id()));
     let store = DraftStore::open(dir.to_string_lossy().into_owned()).unwrap();
     let (tx, _rx) = mpsc::channel();
     let listener = Arc::new(Listener(Mutex::new(tx)));

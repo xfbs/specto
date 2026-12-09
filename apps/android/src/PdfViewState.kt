@@ -26,20 +26,20 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import uniffi.specto_ffi.Activated
-import uniffi.specto_ffi.DocumentInfo
-import uniffi.specto_ffi.DraftStore
-import uniffi.specto_ffi.EditState
-import uniffi.specto_ffi.FieldTap
-import uniffi.specto_ffi.Markup
-import uniffi.specto_ffi.OutlineEntry
-import uniffi.specto_ffi.PageSize
-import uniffi.specto_ffi.PdfFile
-import uniffi.specto_ffi.SavedView
-import uniffi.specto_ffi.SearchStatus
-import uniffi.specto_ffi.ViewListener
-import uniffi.specto_ffi.ViewMode
-import uniffi.specto_ffi.ViewSession
+import uniffi.specto_android.Activated
+import uniffi.specto_android.DocumentInfo
+import uniffi.specto_android.DraftStore
+import uniffi.specto_android.EditState
+import uniffi.specto_android.FieldTap
+import uniffi.specto_android.Markup
+import uniffi.specto_android.OutlineEntry
+import uniffi.specto_android.PageSize
+import uniffi.specto_android.PdfFile
+import uniffi.specto_android.SavedView
+import uniffi.specto_android.SearchStatus
+import uniffi.specto_android.ViewListener
+import uniffi.specto_android.ViewMode
+import uniffi.specto_android.ViewSession
 
 private const val TAG = "specto"
 

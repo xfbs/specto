@@ -40,9 +40,9 @@ jobs:
         run: cargo fmt --all --check
       - name: Clippy
         run: cargo clippy --workspace --all-targets
-      - name: Clippy (Android FFI)
+      - name: Clippy (Android)
         # Check only, so no NDK is needed.
-        run: cargo clippy -p specto-ffi --all-targets --target aarch64-linux-android
+        run: cargo clippy -p specto-android --all-targets --target aarch64-linux-android
       - name: Test
         run: cargo test --workspace
       - name: Translation template

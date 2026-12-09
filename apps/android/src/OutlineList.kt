@@ -29,7 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import uniffi.specto_ffi.OutlineEntry
+import uniffi.specto_android.OutlineEntry
 
 /**
  * The indices of the [entries] to show, given the indices of the [expanded] ones: an entry is shown

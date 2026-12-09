@@ -29,7 +29,7 @@ private const val ENTRY = "--- "
  * A crash in native code that is no panic (out of memory, or a mapped file cut short by another
  * app) ends the process at once and leaves no entry.
  *
- * Both sides write entries in the same form, see `crash.rs` in `specto-ffi`: a line of "--- ", the
+ * Both sides write entries in the same form, see `crash.rs`: a line of "--- ", the
  * time in UTC and what happened, then the details.
  */
 class CrashLog(private val file: File) {
@@ -58,7 +58,7 @@ class CrashLog(private val file: File) {
             before?.uncaughtException(thread, error)
         }
         try {
-            uniffi.specto_ffi.logPanicsTo(file.path)
+            uniffi.specto_android.logPanicsTo(file.path)
         } catch (e: Throwable) {
             // The library didn't load. The app won't get far, so say why.
             runCatching {

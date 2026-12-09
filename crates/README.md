@@ -6,9 +6,8 @@ them depends on a UI toolkit.
 ```mermaid
 graph TD
     desktop([Desktop app]) --> session
-    android([Android app]) --> ffi
-    ffi[specto-ffi] --> session
-    ffi --> store
+    android([Android app]) --> session
+    android --> store
     session[specto-session] --> view
     session --> write
     store[specto-store] --> session
@@ -83,11 +82,6 @@ the text, the selection and the search. It ties the other crates together.
 
 What the Android app keeps on disk between runs: drafts of documents with
 unsaved edits, and the images of stamps they use.
-
-## specto-ffi
-
-The bindings for the Android app, through UniFFI and JNI. The desktop app is
-written in Rust and uses the session directly.
 
 ## More
 

@@ -120,10 +120,10 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import uniffi.specto_ffi.Activated
-import uniffi.specto_ffi.DraftStore
-import uniffi.specto_ffi.PdfException
-import uniffi.specto_ffi.PdfFile
+import uniffi.specto_android.Activated
+import uniffi.specto_android.DraftStore
+import uniffi.specto_android.PdfException
+import uniffi.specto_android.PdfFile
 
 class MainActivity : ComponentActivity() {
     /** The document to show: from "Open with", or picked in the app. */

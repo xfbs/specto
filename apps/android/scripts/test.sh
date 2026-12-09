@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Runs the Android app's unit tests, then its UI tests on the phone and the tablet emulator that
-# setup.sh creates. Emulators that aren't running yet are started without a window, and stopped
-# again at the end.
+# Runs the Android app's unit tests (of its Rust code on this machine, then of its Kotlin code),
+# then its UI tests on the phone and the tablet emulator that setup.sh creates. Emulators that
+# aren't running yet are started without a window, and stopped again at the end.
 #
 #   apps/android/scripts/test.sh              unit tests and UI tests
 #   apps/android/scripts/test.sh --unit-only  only the unit tests
@@ -24,6 +24,7 @@ avds=(medium_phone medium_tablet)
 abis=arm64-v8a
 [[ "$(uname -m)" == x86_64 ]] && abis=x86_64
 
+cargo test -p specto-android
 ./gradlew testDebugUnitTest
 ((ui)) || exit 0
 

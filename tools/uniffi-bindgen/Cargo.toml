@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
-description = "Generates the Kotlin bindings of specto-ffi for the Android app"
+description = "Generates the Kotlin bindings of specto-android for the Android app"
 publish = false
 
 # No docs for this one-line program: its name is the same as the `uniffi_bindgen`
@@ -14,8 +14,8 @@ name = "uniffi-bindgen"
 path = "src/main.rs"
 doc = false
 
-# Host-side generator for the Kotlin bindings of specto-ffi. Kept out of the
-# specto-ffi crate so the CLI's dependencies are never built for Android.
+# Host-side generator for the Kotlin bindings of specto-android. Kept out of
+# that crate so the CLI's dependencies are never built for Android.
 [dependencies]
 uniffi = { workspace = true, features = ["cli"] }
 

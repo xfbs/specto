@@ -4,8 +4,7 @@ import android.graphics.Bitmap
 import java.nio.ByteBuffer
 
 /**
- * JNI functions of libspecto_ffi (crates/ffi/src/jni.rs) for what runs every frame and for
- * tile pixels.
+ * JNI functions of libspecto_android (`jni.rs`) for what runs every frame and for tile pixels.
  *
  * A call through the generated UniFFI bindings costs a few hundred microseconds, which is fine for
  * opening a file or changing a mode but not for something done several times per frame.
@@ -14,7 +13,7 @@ import java.nio.ByteBuffer
  */
 object Native {
     init {
-        System.loadLibrary("specto_ffi")
+        System.loadLibrary("specto_android")
     }
 
     /** View size in dp and the display density. */

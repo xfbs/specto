@@ -436,7 +436,7 @@ The Android app is written in Kotlin with Jetpack Compose.
 ![The Kotlin side of the Android app, its two paths into the native library,
 and the threads there](android.drawio.svg)
 
-- The FFI crate exposes a coarse API through UniFFI, over the same session as
+- The app's Rust crate, specto-android, exposes a coarse API through UniFFI, over the same session as
   on the desktop. It avoids chatty calls across the boundary.
 - The work done on every frame (planning the frame, copying tiles) uses
   hand-written JNI instead, because UniFFI's overhead per call was too high

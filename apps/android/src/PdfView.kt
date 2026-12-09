@@ -79,9 +79,9 @@ import kotlin.math.abs
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import uniffi.specto_ffi.Activated
-import uniffi.specto_ffi.Markup
-import uniffi.specto_ffi.PdfException
+import uniffi.specto_android.Activated
+import uniffi.specto_android.Markup
+import uniffi.specto_android.PdfException
 
 /** Radius of the round part of a selection handle. */
 private val HANDLE_RADIUS = 10.dp

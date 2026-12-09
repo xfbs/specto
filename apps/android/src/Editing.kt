@@ -37,8 +37,8 @@ import java.io.File
 import java.io.RandomAccessFile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import uniffi.specto_ffi.EditKind
-import uniffi.specto_ffi.EditStep
+import uniffi.specto_android.EditKind
+import uniffi.specto_android.EditStep
 
 /** The menu item that takes [step] back, such as "Undo rotate" or "Undo delete". */
 @StringRes

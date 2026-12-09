@@ -36,7 +36,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import uniffi.specto_ffi.FieldTap
+import uniffi.specto_android.FieldTap
 
 /** Identifies the field that a text field of a form is typed into, to UI tests. */
 const val FIELD_TEXT_TAG = "field-text"

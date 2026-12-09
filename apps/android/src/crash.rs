@@ -94,7 +94,7 @@ mod tests {
     #[test]
     fn panics_are_recorded() {
         let path =
-            std::env::temp_dir().join(format!("specto-ffi-crash-{}.log", std::process::id()));
+            std::env::temp_dir().join(format!("specto-android-crash-{}.log", std::process::id()));
         let _ = std::fs::remove_file(&path);
         log_panics_to(path.to_string_lossy().into_owned());
         let caught = std::thread::Builder::new()

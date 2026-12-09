@@ -49,9 +49,11 @@ Coming next: more kinds of annotations, and colors to mark text with.
 ## Implementation
 
 The core is written in Rust and shared with the desktop app (see
-[crates/](../../crates/README.md)). It is compiled into one native library,
-which Kotlin reaches through UniFFI, plus a few hand-written JNI functions for
-the work done on every frame, where UniFFI's overhead was too high.
+[crates/](../../crates/README.md)). The app's own Rust code, the crate
+specto-android, is in `src/` next to the Kotlin code. It is compiled into one
+native library, which Kotlin reaches through UniFFI, plus a few hand-written
+JNI functions for the work done on every frame, where UniFFI's overhead was too
+high.
 
 The app itself is written in Kotlin with Jetpack Compose. It draws the rendered
 tiles and handles gestures, the file picker and recent documents. More detail
@@ -105,11 +107,14 @@ The layout is flatter than Android's usual one, which would put the code under
 `build.gradle.kts` says where its parts are. Sorry to developers who are used
 to that deeply nested structure, but it gives me the ick.
 
-The code is in `src/`, mostly one file per part of the screen. A few things
-that aren't obvious from the file names:
+The code is in `src/`: the Kotlin code, mostly one file per part of the
+screen, and the Rust code that Kotlin calls, with `Cargo.toml` next to
+`build.gradle.kts`. A few things that aren't obvious from the file names:
 
-- `src/Native.kt`: the hand-written JNI functions. The rest of the Rust API
-  comes through the bindings that UniFFI generates during the build
+- `src/lib.rs`: the Rust API, which UniFFI turns into Kotlin bindings during
+  the build
+- `src/Native.kt`, `src/jni.rs`, `src/hot.rs`: the hand-written JNI functions
+  for what runs every frame, on both sides
 - `src/ViewFrame.kt`: one frame of the view as planned in Rust, decoded from
   the JNI call
 - `src/DocumentStore.kt`: recent documents and where each was left off
@@ -118,7 +123,9 @@ that aren't obvious from the file names:
   checks that they have no texts of their own and keep the placeholders
 - `proguard-rules.pro`: what code shrinking must leave alone in a release build
 - `test/`, `test-ui/`: the unit tests and the UI tests. The test PDFs in
-  `test-ui/assets` are written by `test-ui/make-fixtures.py`
+  `test-ui/assets` are written by `test-ui/make-fixtures.py`. The Rust tests
+  are in `src/tests.rs`. They write `test/fixtures/frame.bin`, which the Kotlin
+  unit tests read
 - `store/`: the 512 by 512 pixel icon for app store listings, as SVG and PNG
 - `screenshot-phone.png`, `screenshot-tablet.png`: the screenshots above, taken
   on the emulators with the same document as the desktop app's screenshot

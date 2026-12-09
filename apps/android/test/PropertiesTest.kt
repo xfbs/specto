@@ -5,8 +5,8 @@ import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import uniffi.specto_ffi.DocumentInfo
-import uniffi.specto_ffi.PageSize
+import uniffi.specto_android.DocumentInfo
+import uniffi.specto_android.PageSize
 
 class PropertiesTest {
     @Test

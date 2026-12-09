@@ -110,7 +110,7 @@ android {
         getByName("test") {
             kotlin.directories.replaceWith("test")
             // Data written by Rust that the Kotlin side must read. See ViewFrameTest.
-            resources.directories.replaceWith("../../crates/ffi/fixtures")
+            resources.directories.replaceWith("test/fixtures")
         }
         // The UI tests, which run on an emulator or device.
         getByName("androidTest") {
@@ -174,10 +174,10 @@ tasks.register<JavaExec>("ktlintFormat") {
 
 // Rust
 //
-// `cargoNdkBuild` cross-compiles crates/ffi into jniLibs, and
-// `uniffiBindgen` generates the Kotlin bindings from the resulting library.
-// Both are wired in as generated sources, so a normal build or "Run" in
-// Android Studio picks up Rust changes.
+// `cargoNdkBuild` cross-compiles the Rust code in src (the crate specto-android) into
+// jniLibs, and `uniffiBindgen` generates the Kotlin bindings from the resulting library.
+// Both are wired in as generated sources, so a normal build or "Run" in Android Studio
+// picks up Rust changes.
 //
 // Requires the Rust target aarch64-linux-android and cargo-ndk (see BUILDING.md).
 
@@ -218,7 +218,7 @@ abstract class CargoNdkBuild : CargoTask() {
         abis.get().forEach { args += listOf("-t", it) }
         args += listOf("-o", outputDir.get().asFile.path)
         // Always optimized: the renderer is unusably slow in a debug build.
-        args += listOf("build", "-p", "specto-ffi", "--release")
+        args += listOf("build", "-p", "specto-android", "--release")
         cargo(*args.toTypedArray(), env = mapOf("ANDROID_NDK_HOME" to ndkDir.get().asFile.path))
     }
 }
@@ -230,7 +230,9 @@ abstract class UniffiBindgen : CargoTask() {
 
     @TaskAction
     fun generate() {
-        val library = jniLibs.get().asFileTree.matching { include("**/libspecto_ffi.so") }.first()
+        val library = jniLibs.get().asFileTree.matching {
+            include("**/libspecto_android.so")
+        }.first()
         cargo(
             "run", "--quiet", "-p", "uniffi-bindgen", "--",
             "generate", library.path,
