@@ -1,0 +1,19 @@
+# Building and testing the desktop app. BUILDING.md has the details.
+
+# Lists the recipes.
+list:
+    @just --list
+
+# Installs what building and testing need.
+setup:
+    scripts/setup.sh
+
+# Builds the optimized app, into target/release/specto-gtk at the root of the repository.
+build:
+    cargo build --release -p specto-desktop
+
+# Runs the app's unit tests and its UI checks, all or the ones named. Linux only.
+test *checks:
+    cargo test -p specto-desktop
+    cargo build -p specto-desktop
+    test-ui/run.sh python3 -I test-ui/check.py ../../target/debug/specto-gtk {{ checks }}

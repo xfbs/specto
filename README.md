@@ -101,9 +101,25 @@ If your language is missing, or you would rather report a mistake than fix it,
 
 Each app has its own instructions, with what to install first:
 
-- [Building the desktop app](apps/desktop/BUILDING.md): Fedora and macOS, and
-  the Flatpak
+- [Building the desktop app](apps/desktop/BUILDING.md): Fedora, Debian,
+  Ubuntu and macOS, and the Flatpak
 - [Building the Android app](apps/android/BUILDING.md): phones and emulators
+
+With [just](https://just.systems), the common steps are short commands from
+the repository root. `just --list` shows them, and each app has its own:
+
+```sh
+# the system packages, then the unit tests of the crates
+just setup
+just test
+
+# the same for an app, such as the desktop app's UI checks
+just desktop setup
+just desktop test
+
+# what an app's recipes are
+just android list
+```
 
 The shared crates and the tools need only Rust 1.92 or newer:
 

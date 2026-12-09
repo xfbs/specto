@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     # The same distribution as development, so the versions of GTK and
     # libadwaita match.
-    container: fedora:44
+    container: fedora:45
     steps:
       - name: Install system dependencies
         # The checkout below needs git, which the container image lacks.
@@ -60,7 +60,7 @@ jobs:
     # The desktop app in a headless compositor, driven over D-Bus: see
     # apps/desktop/test-ui/check.py. At scale 1, fractional and HiDPI.
     runs-on: ubuntu-latest
-    container: fedora:44
+    container: fedora:45
     steps:
       - name: Install system dependencies
         run: |
