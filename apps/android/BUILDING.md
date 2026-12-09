@@ -2,39 +2,73 @@
 
 ## Prerequisites
 
-- Rust 1.92 or newer, installed with [rustup](https://rustup.rs), with the
-  Android target and cargo-ndk:
-
-  ```sh
-  rustup target add aarch64-linux-android
-  cargo install cargo-ndk
-  ```
-
-- Android Studio, or the Android SDK on its own, with the NDK version that
-  `build.gradle.kts` names as `ndkVersion`. In Android Studio's settings it is
-  under Languages & Frameworks, Android SDK, SDK Tools, with "Show Package
-  Details" ticked.
-- A JDK. Android Studio brings one. To use it from a terminal on macOS:
+- Rust 1.92 or newer, installed with [rustup](https://rustup.rs)
+- The
+  [Android CLI](https://developer.android.com/tools/agents/android-cli/download),
+  the `android` command, which installs the Android SDK and manages emulators
+- A JDK, such as the OpenJDK package of a Linux distribution. Android Studio
+  brings one too. To use that one from a terminal on macOS:
 
   ```sh
   export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
-  export ANDROID_HOME=~/Library/Android/sdk
   ```
+
+- [just](https://just.systems), for the short commands below. It is in the
+  package managers of Fedora, Debian, Ubuntu and Homebrew. Without it, run the
+  commands the `Justfile` names.
+
+Gradle finds the SDK through `ANDROID_HOME`. Set it in the shell's profile to
+where the Android CLI keeps the SDK:
+
+```sh
+export ANDROID_HOME="$(android info sdk)"
+```
+
+Then install the rest, from `apps/android`:
+
+```sh
+just setup
+```
+
+This runs `scripts/setup.sh`, which installs the system packages with the
+script of the same name at the root of the repository (see the desktop app's
+[BUILDING.md](../desktop/BUILDING.md)). Then it installs the SDK platform and
+the NDK that `build.gradle.kts` names, the Rust targets for Android and
+cargo-ndk, and creates the emulators for the UI tests: `medium_phone` and
+`medium_tablet`. Running it again installs only what is missing. With
+`--no-avds` it skips the emulators, whose system images take about 5 GB.
 
 Gradle cross-compiles the Rust library and generates the Kotlin bindings as
 part of the build, so there is no separate Rust step. The app runs on Android
 8.0 (API 26) and newer.
 
+Android Studio works with the same project. It installs packages through its
+own settings instead, under Languages and Frameworks, Android SDK.
+
 ## Build and install
 
-From `apps/android`, with a phone connected or an emulator running:
+From `apps/android`:
 
 ```sh
+# the debug APK, into build/outputs/apk/debug/
+just build
+
+# the release APK (see below)
+just release
+
+# the unit tests, and the UI tests on both emulators
+just test
+```
+
+To install the app, with a phone connected or an emulator running:
+
+```sh
+# start an emulator, and stop it again
+android emulator start medium_phone
+android emulator stop medium_phone
+
 # build and install
 ./gradlew installDebug
-
-# only build, into build/outputs/apk/debug/
-./gradlew assembleDebug
 ```
 
 With more than one device connected, say which one:
@@ -133,10 +167,11 @@ runs.
 ## Emulators on Intel and AMD machines
 
 The Rust library is built for arm64-v8a, which covers phones and the emulator
-on Apple Silicon. An emulator on an Intel or AMD machine needs x86_64:
+on Apple Silicon. An emulator on an Intel or AMD machine needs x86_64, whose
+Rust target `just setup` adds on such machines. `just build` and `just test`
+build for it there by themselves. With Gradle:
 
 ```sh
-rustup target add x86_64-linux-android
 ./gradlew installDebug -Pspecto.abis=x86_64
 ```
 
@@ -149,10 +184,31 @@ To build both, pass both, or change `specto.abis` in `gradle.properties`:
 ## Tests
 
 ```sh
+# the unit tests, then the UI tests on both emulators
+just test
+
+# only the unit tests
+just test --unit-only
+```
+
+`just test` starts the emulators that aren't running yet, without a window, and
+stops them again at the end. It runs the UI tests on both at once, and refuses
+to run while another device is connected, because a UI test run installs and
+then removes the app on every device. A run takes about 10 minutes. The report
+is in `build/reports/androidTests/connected/debug/index.html`.
+
+The same with Gradle, and on one device:
+
+```sh
 # unit tests
 ./gradlew testDebugUnitTest
 
-# UI tests on an emulator
+# start the emulators without a window, and see their serials
+android emulator start --headless medium_phone
+android emulator start --headless medium_tablet
+adb devices
+
+# UI tests on one of them
 ANDROID_SERIAL=emulator-5554 ./gradlew connectedDebugAndroidTest
 
 # only some UI test classes
@@ -161,8 +217,10 @@ ANDROID_SERIAL=emulator-5554 ./gradlew connectedDebugAndroidTest \
 ```
 
 Set the serial when a phone is plugged in as well, because a UI test run
-installs and then removes the app on its target. What the tests cover, and what
-is checked by hand, is in [TESTING.md](TESTING.md).
+installs and then removes the app on its target. Without it, the tests run on
+every connected device at once, such as both emulators. On Intel and AMD
+machines, add `-Pspecto.abis=x86_64` (see above). What the tests cover, and
+what is checked by hand, is in [TESTING.md](TESTING.md).
 
 ## Code style
 

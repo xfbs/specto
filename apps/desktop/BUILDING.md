@@ -5,22 +5,25 @@
 - Rust 1.92 or newer, installed with [rustup](https://rustup.rs)
 - GTK 4.14 or newer and libadwaita 1.6 or newer, with their development files
 
-Fedora:
+A script installs GTK, libadwaita and the tools the tests use, on Fedora,
+Debian 13 and newer, Ubuntu 25.04 and newer, and macOS with
+[Homebrew](https://brew.sh). It asks for the password for sudo on Linux. From
+the repository root:
 
 ```sh
-sudo dnf install gcc pkgconf-pkg-config gtk4-devel libadwaita-devel
+apps/desktop/scripts/setup.sh
 ```
 
-macOS, with [Homebrew](https://brew.sh):
+It runs `scripts/setup.sh`, which installs what building needs, and adds what
+the UI checks need on Linux. On another system, install the packages the two
+scripts list.
+
+On macOS, the app's translations go through the gettext library from Homebrew.
+Set this in the shell's profile, so the build finds it:
 
 ```sh
-brew install gtk4 libadwaita adwaita-icon-theme gettext
 export GETTEXT_DIR="$(brew --prefix gettext)"
 ```
-
-The app's translations go through gettext, which is part of the C library on
-Linux and a library of its own on macOS. The variable tells the build where to
-find it.
 
 ## Build and run
 

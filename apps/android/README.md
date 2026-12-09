@@ -59,14 +59,24 @@ is in [docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md).
 
 ## Building
 
-Build it and install it on a connected device or emulator:
+With rustup, just and the
+[Android CLI](https://developer.android.com/tools/agents/android-cli/download)
+installed:
 
 ```sh
 cd apps/android
+
+# the SDK, the system packages and the emulators
+just setup
+
+# the debug APK
+just build
+
+# build and install it on a connected device or emulator
 ./gradlew installDebug
 ```
 
-What to install first, release builds and their signing key, and emulators on
+What else to install, release builds and their signing key, and emulators on
 Intel machines are in [BUILDING.md](BUILDING.md). The app runs on Android 8.0
 (API 26) and newer.
 
@@ -75,16 +85,13 @@ Intel machines are in [BUILDING.md](BUILDING.md). The app runs on Android 8.0
 ```sh
 cd apps/android
 
-# unit tests
-./gradlew testDebugUnitTest
-
-# UI tests on an emulator
-ANDROID_SERIAL=emulator-5554 ./gradlew connectedDebugAndroidTest
+# the unit tests, then the UI tests on a phone and a tablet emulator
+just test
 ```
 
 The UI tests cover most of [FEATURES.md](FEATURES.md) on phone-sized and
-tablet-sized screens. Set the serial when a phone is plugged in as well,
-because a test run installs and then removes the app on its target.
+tablet-sized screens. A test run installs and then removes the app on its
+target, so `just test` refuses to run while a phone is plugged in.
 
 CI builds the app, including the release build, and runs the unit tests on
 every change. It runs the UI tests on an emulator for pushes to the main

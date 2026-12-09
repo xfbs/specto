@@ -10,12 +10,9 @@ Before you start, install the build prerequisites first, as explained in
 
 ## Automated checks
 
-The automated checks run in CI, and locally on Linux. They need mutter. On
-Fedora, there is a script to install the packages:
-
-```
-ci/install-deps-fedora.sh --headless
-```
+The automated checks run in CI, and locally on Linux. They need mutter and a
+few other packages, which `apps/desktop/scripts/setup.sh` installs along with
+the build prerequisites.
 
 To run the automated checks, use the provided script:
 

@@ -9,7 +9,7 @@
 # through a throwaway GSettings keyfile, so the user's settings are untouched.
 #
 # Needs mutter and dbus-run-session. On Fedora they are in the packages mutter
-# and dbus-daemon (see ci/install-deps-fedora.sh --headless).
+# and dbus-daemon (apps/desktop/scripts/setup.sh installs them).
 set -u
 if [ -z "${SPECTO_HEADLESS_INNER:-}" ]; then
   exec env SPECTO_HEADLESS_INNER=1 dbus-run-session -- "$0" "$@"

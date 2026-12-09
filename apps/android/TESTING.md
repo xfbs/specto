@@ -15,15 +15,15 @@ From `apps/android`:
 # unit tests
 ./gradlew testDebugUnitTest
 
-# UI tests on an emulator
-ANDROID_SERIAL=emulator-5554 ./gradlew connectedDebugAndroidTest
+# UI tests on both emulators
+just test
 ```
 
-Set the serial when a phone is plugged in as well, because a UI test run
-installs and then removes the app on its target. The tests are in `test/` and
-`test-ui/`, and the UI tests run on a phone-sized and a tablet-sized emulator.
-The emulator has to be set to English, because the UI tests find buttons and
-menu items by their English texts.
+BUILDING.md says how to run them with Gradle, such as on one device or only
+some test classes. The tests are in `test/` and `test-ui/`, and the UI tests
+run on a phone-sized and a tablet-sized emulator. `just setup` creates both,
+and `just test` starts them. The emulator has to be set to English, because the
+UI tests find buttons and menu items by their English texts.
 
 CI runs the unit tests on every change, and the UI tests for pushes to the main
 branch.

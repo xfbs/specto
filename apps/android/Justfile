@@ -1,0 +1,30 @@
+# Building and testing the Android app. BUILDING.md has the details.
+
+# On Intel and AMD machines the emulators need x86_64, which phones don't.
+abis := if arch() == "x86_64" { "arm64-v8a,x86_64" } else { "arm64-v8a" }
+
+# Lists the recipes.
+list:
+    @just --list
+
+# Installs what building and testing need, and the emulators. Takes --no-avds.
+setup *args:
+    scripts/setup.sh {{ args }}
+
+# Builds the debug APK, for phones and this machine's emulators.
+build:
+    ./gradlew assembleDebug -Pspecto.abis={{ abis }}
+    @echo "APK: apps/android/build/outputs/apk/debug/specto-debug.apk"
+
+# Builds the release APK, signed as keystore.properties says or with the debug key.
+release:
+    ./gradlew assembleRelease
+    @echo "APK: apps/android/build/outputs/apk/release/"
+
+# Runs the unit tests and the UI tests on both emulators. Takes --unit-only.
+test *args:
+    scripts/test.sh {{ args }}
+
+# Removes the build output.
+clean:
+    ./gradlew clean
