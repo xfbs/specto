@@ -17,7 +17,7 @@
 -dontwarn java.awt.**
 
 # `Native` (Native.kt) is bound to Rust functions named after the class and
-# its methods (crates/specto-ffi/src/jni.rs).
+# its methods (crates/ffi/src/jni.rs).
 -keep class net.xfbs.specto.Native { *; }
 
 # Stack traces in the crash log keep their file names and line numbers.

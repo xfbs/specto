@@ -110,7 +110,7 @@ android {
         getByName("test") {
             kotlin.directories.replaceWith("test")
             // Data written by Rust that the Kotlin side must read. See ViewFrameTest.
-            resources.directories.replaceWith("../../crates/specto-ffi/fixtures")
+            resources.directories.replaceWith("../../crates/ffi/fixtures")
         }
         // The UI tests, which run on an emulator or device.
         getByName("androidTest") {
@@ -174,7 +174,7 @@ tasks.register<JavaExec>("ktlintFormat") {
 
 // Rust
 //
-// `cargoNdkBuild` cross-compiles crates/specto-ffi into jniLibs, and
+// `cargoNdkBuild` cross-compiles crates/ffi into jniLibs, and
 // `uniffiBindgen` generates the Kotlin bindings from the resulting library.
 // Both are wired in as generated sources, so a normal build or "Run" in
 // Android Studio picks up Rust changes.

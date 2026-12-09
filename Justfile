@@ -12,7 +12,7 @@ check:
 
 # run unit tests for core crates (just desktop test for the desktop app)
 test:
-  cargo test --workspace --exclude specto-desktop
+  cargo test --workspace
 
 # run command for android app
 android *command:

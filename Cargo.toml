@@ -1,6 +1,7 @@
 [workspace]
 resolver = "3"
 members = ["crates/*", "tools/*", "apps/desktop"]
+default-members = ["crates/*", "tools/*"]
 
 [workspace.package]
 # The version of the crates. The apps have their own, in the file VERSION.
@@ -11,17 +12,17 @@ license = "MIT OR Apache-2.0"
 
 [workspace.dependencies]
 # internal dependencies
-specto-geom = { path = "crates/specto-geom", version = "0.1.0" }
-specto-source = { path = "crates/specto-source", version = "0.1.0" }
-specto-render = { path = "crates/specto-render", version = "0.1.0" }
-specto-view = { path = "crates/specto-view", version = "0.1.0" }
-specto-text = { path = "crates/specto-text", version = "0.1.0" }
-specto-annot = { path = "crates/specto-annot", version = "0.1.0" }
-specto-doc = { path = "crates/specto-doc", version = "0.1.0" }
-specto-forms = { path = "crates/specto-forms", version = "0.1.0" }
-specto-session = { path = "crates/specto-session", version = "0.1.0" }
-specto-write = { path = "crates/specto-write", version = "0.1.0" }
-specto-store = { path = "crates/specto-store", version = "0.1.0" }
+specto-geom = { path = "crates/geom", version = "0.1.0" }
+specto-source = { path = "crates/source", version = "0.1.0" }
+specto-render = { path = "crates/render", version = "0.1.0" }
+specto-view = { path = "crates/view", version = "0.1.0" }
+specto-text = { path = "crates/text", version = "0.1.0" }
+specto-annot = { path = "crates/annot", version = "0.1.0" }
+specto-doc = { path = "crates/doc", version = "0.1.0" }
+specto-forms = { path = "crates/forms", version = "0.1.0" }
+specto-session = { path = "crates/session", version = "0.1.0" }
+specto-write = { path = "crates/write", version = "0.1.0" }
+specto-store = { path = "crates/store", version = "0.1.0" }
 
 # shared dependencies
 hayro = "0.9"

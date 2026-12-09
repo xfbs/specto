@@ -207,7 +207,7 @@ class ViewFrame private constructor(
         private const val TILE_BYTES = 32
 
         /**
-         * Reads the layout documented in crates/specto-ffi/src/hot.rs ([b] in native byte order).
+         * Reads the layout documented in crates/ffi/src/hot.rs ([b] in native byte order).
          */
         fun decode(b: ByteBuffer, length: Int): ViewFrame {
             b.position(0)
@@ -382,7 +382,7 @@ class FrameShapes private constructor(
 
         /**
          * Reads a list of shapes from where [b] stands, in the layout documented in
-         * crates/specto-ffi/src/hot.rs. [length] is where the frame ends in [b].
+         * crates/ffi/src/hot.rs. [length] is where the frame ends in [b].
          */
         fun read(b: ByteBuffer, length: Int): FrameShapes {
             val shapes = b.getInt()

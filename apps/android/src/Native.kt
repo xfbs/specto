@@ -4,7 +4,7 @@ import android.graphics.Bitmap
 import java.nio.ByteBuffer
 
 /**
- * JNI functions of libspecto_ffi (crates/specto-ffi/src/jni.rs) for what runs every frame and for
+ * JNI functions of libspecto_ffi (crates/ffi/src/jni.rs) for what runs every frame and for
  * tile pixels.
  *
  * A call through the generated UniFFI bindings costs a few hundred microseconds, which is fine for
