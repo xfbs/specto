@@ -5,6 +5,8 @@ if ! command -v cargo-deny >/dev/null; then
   cargo install --locked cargo-deny
 fi
 
-cargo fmt --check
+# keep these in sync with what the CI tests.
+cargo fmt --all --check
 cargo deny check
-cargo clippy
+cargo clippy --workspace --all-targets
+cargo clippy -p specto-ffi --all-targets --target aarch64-linux-android
