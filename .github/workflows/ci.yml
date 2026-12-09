@@ -28,11 +28,13 @@ jobs:
           dnf install -y git
       - uses: actions/checkout@v4
       - run: scripts/setup.sh
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
-          # The FFI crate's JNI code only compiles for Android.
-          targets: aarch64-linux-android
+      - name: Install Rust
+        # rustup, then the toolchain that rust-toolchain.toml names, with its
+        # components and targets.
+        run: |
+          curl -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain none
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          "$HOME/.cargo/bin/rustup" toolchain install
       - uses: Swatinem/rust-cache@v2
       - name: Format
         run: cargo fmt --all --check
@@ -69,7 +71,13 @@ jobs:
           dnf install -y git
       - uses: actions/checkout@v4
       - run: apps/desktop/scripts/setup.sh
-      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Rust
+        # rustup, then the toolchain that rust-toolchain.toml names, with its
+        # components and targets.
+        run: |
+          curl -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain none
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          "$HOME/.cargo/bin/rustup" toolchain install
       - uses: Swatinem/rust-cache@v2
       - name: Build the desktop app
         id: build
@@ -108,7 +116,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Rust
+        # The toolchain that rust-toolchain.toml names, with its components and
+        # targets. The runner image has rustup.
+        run: rustup toolchain install
       - uses: Swatinem/rust-cache@v2
       - uses: actions/setup-java@v4
         with:
@@ -146,7 +157,10 @@ jobs:
     name: android-ui (${{ matrix.profile }})
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Rust
+        # The toolchain that rust-toolchain.toml names, with its components and
+        # targets. The runner image has rustup.
+        run: rustup toolchain install
       - uses: Swatinem/rust-cache@v2
       - uses: actions/setup-java@v4
         with:

@@ -2,7 +2,9 @@
 
 ## Prerequisites
 
-- Rust 1.92 or newer, installed with [rustup](https://rustup.rs)
+- [rustup](https://rustup.rs). It installs the Rust version that
+  `rust-toolchain.toml` names on first use. Without rustup, Rust 1.92 or newer
+  works too
 - GTK 4.14 or newer and libadwaita 1.6 or newer, with their development files
 
 A script installs GTK, libadwaita and the tools the tests use, on Fedora,

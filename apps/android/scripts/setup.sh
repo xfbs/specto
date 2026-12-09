@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Installs what building and testing the Android app needs: with the Android CLI the SDK platform
-# and NDK that build.gradle.kts names, the Rust targets and cargo-ndk, and a phone and a tablet
-# emulator for the UI tests.
+# Installs what building and testing the Android app needs: the Rust toolchain that
+# rust-toolchain.toml names, with its Android targets, and cargo-ndk, and with the Android CLI
+# the SDK platform and NDK that build.gradle.kts names, and a phone and a tablet emulator for the
+# UI tests.
 #
 #   apps/android/scripts/setup.sh             all of it
 #   apps/android/scripts/setup.sh --no-avds   without the emulators
@@ -44,10 +45,8 @@ platform=android-$compile_major${compile_minor:+.$compile_minor}
 echo "SDK packages: platforms/$platform, ndk/$ndk"
 android sdk install platform-tools emulator "platforms/$platform" "ndk/$ndk"
 
-# Rust: the target for phones, and the one for emulators on this machine if it differs.
-targets=(aarch64-linux-android)
-[[ "$(uname -m)" == x86_64 ]] && targets+=(x86_64-linux-android)
-rustup target add "${targets[@]}"
+# The toolchain that rust-toolchain.toml names, with its Android targets.
+rustup toolchain install
 command -v cargo-ndk >/dev/null || cargo install cargo-ndk --locked
 
 if ((avds)); then

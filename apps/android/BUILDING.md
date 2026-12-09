@@ -2,7 +2,8 @@
 
 ## Prerequisites
 
-- Rust 1.92 or newer, installed with [rustup](https://rustup.rs)
+- [rustup](https://rustup.rs). It installs the Rust version that
+  `rust-toolchain.toml` names, with the targets for Android
 - The
   [Android CLI](https://developer.android.com/tools/agents/android-cli/download),
   the `android` command, which installs the Android SDK and manages emulators.
@@ -37,10 +38,10 @@ just setup
 ```
 
 This runs `scripts/setup.sh`, which installs the SDK platform and the NDK that
-`build.gradle.kts` names, the Rust targets for Android and cargo-ndk, and
-creates the emulators for the UI tests: `medium_phone` and `medium_tablet`.
-Running it again installs only what is missing. With `--no-avds` it skips the
-emulators, whose system images take about 5 GB.
+`build.gradle.kts` names, the Rust toolchain and cargo-ndk, and creates the
+emulators for the UI tests: `medium_phone` and `medium_tablet`. Running it
+again installs only what is missing. With `--no-avds` it skips the emulators,
+whose system images take about 5 GB.
 
 Gradle cross-compiles the Rust library and generates the Kotlin bindings as
 part of the build, so there is no separate Rust step. The app runs on Android
@@ -171,9 +172,8 @@ runs.
 ## Emulators on Intel and AMD machines
 
 The Rust library is built for arm64-v8a, which covers phones and the emulator
-on Apple Silicon. An emulator on an Intel or AMD machine needs x86_64, whose
-Rust target `just setup` adds on such machines. `just build` and `just test`
-build for it there by themselves. With Gradle:
+on Apple Silicon. An emulator on an Intel or AMD machine needs x86_64.
+`just build` and `just test` build for it there by themselves. With Gradle:
 
 ```sh
 ./gradlew installDebug -Pspecto.abis=x86_64
