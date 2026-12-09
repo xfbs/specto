@@ -8,5 +8,5 @@ fi
 # keep these in sync with what the CI tests.
 cargo fmt --all --check
 cargo deny check
-cargo clippy --workspace --all-targets
-cargo clippy -p specto-ffi --all-targets --target aarch64-linux-android
+cargo clippy --workspace --all-targets -- -D warnings
+cargo clippy -p specto-ffi --all-targets --target aarch64-linux-android -- -D warnings
