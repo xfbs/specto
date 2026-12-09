@@ -14,15 +14,11 @@ targets = [
 all-features = true
 
 [advisories]
-ignore = [
-    # Unmaintained, no known vulnerability. Reaches us through askama, which
-    # UniFFI uses to generate the Kotlin bindings while building. It parses
-    # askama's own configuration, never anything from a PDF.
-    {
-        id = "RUSTSEC-2026-0374",
-        reason = "basic-toml: build-time only, through uniffi_bindgen and askama"
-    },
-]
+# An advisory that doesn't apply to Specto goes here, with the reason, such as
+# { id = "RUSTSEC-2026-0000", reason = "only used while building" }.
+# Unmaintained crates are reported only where the workspace uses them
+# directly.
+ignore = []
 
 [licenses]
 # What may end up in an app that is itself MIT OR Apache-2.0: permissive
