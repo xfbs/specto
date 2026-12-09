@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# Installs what building and testing the Android app needs: the system packages (with
-# scripts/setup.sh at the root of the repository), and with the Android CLI the SDK platform and
-# NDK that build.gradle.kts names, the Rust targets and cargo-ndk, and a phone and a tablet
+# Installs what building and testing the Android app needs: with the Android CLI the SDK platform
+# and NDK that build.gradle.kts names, the Rust targets and cargo-ndk, and a phone and a tablet
 # emulator for the UI tests.
 #
 #   apps/android/scripts/setup.sh             all of it
@@ -18,14 +17,12 @@ case "${1:-}" in
   *) echo "usage: $0 [--no-avds]" >&2; exit 2 ;;
 esac
 
-# Checked first, so that nothing is installed when the rest can't be.
 command -v android >/dev/null || {
-  echo "The Android CLI (the android command) is needed. Install it as described at" >&2
-  echo "https://developer.android.com/tools/agents/android-cli/download and run this again." >&2
+  echo "The Android CLI (the android command) is needed. Install it with" >&2
+  echo "apps/android/scripts/setup-cli.sh, or as described at" >&2
+  echo "https://developer.android.com/tools/agents/android-cli/download, and run this again." >&2
   exit 1
 }
-
-../../scripts/setup.sh
 
 command -v rustup >/dev/null || {
   echo "rustup is needed: install it from https://rustup.rs and run this again." >&2

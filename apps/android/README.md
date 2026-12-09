@@ -66,7 +66,7 @@ installed:
 ```sh
 cd apps/android
 
-# the SDK, the system packages and the emulators
+# the SDK and the emulators
 just setup
 
 # the debug APK

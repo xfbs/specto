@@ -128,20 +128,17 @@ jobs:
             echo "keyPassword=$(escaped "$KEY_PASSWORD")"
           } > apps/android/keystore.properties
       - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: aarch64-linux-android
       - uses: Swatinem/rust-cache@v2
-      - name: Install cargo-ndk
-        run: cargo install cargo-ndk --locked
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
-      - name: Install the NDK
-        # Must match `ndkVersion` in apps/android/build.gradle.kts.
+      - name: Install the Android CLI
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;30.0.16248370"
+          apps/android/scripts/setup-cli.sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install the SDK, NDK, Rust targets and cargo-ndk
+        run: apps/android/scripts/setup.sh --no-avds
       - uses: gradle/actions/setup-gradle@v4
       - name: Build
         working-directory: apps/android

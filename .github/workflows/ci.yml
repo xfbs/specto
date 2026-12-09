@@ -14,8 +14,9 @@ env:
 
 jobs:
   check:
-    # The Rust code: formatting, lints (also for the Android target) and
-    # tests.
+    # The Rust code: formatting, lints (also for the Android target) and tests.
+    #
+    # Keep these in sync with scripts/check.sh.
     runs-on: ubuntu-latest
     # The same distribution as development, so the versions of GTK and
     # libadwaita match.
@@ -47,6 +48,7 @@ jobs:
         # code.
         run: apps/desktop/po/update-pot.sh --check
 
+  # Keep these in sync with scripts/check.sh.
   deny:
     # The dependencies, against deny.toml: security advisories, licenses,
     # where crates come from. A new advisory can make this fail without any
@@ -107,23 +109,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: aarch64-linux-android
       - uses: Swatinem/rust-cache@v2
-      - name: Install cargo-ndk
-        run: cargo install cargo-ndk --locked
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
-      - name: Install the NDK
-        # Must match `ndkVersion` in apps/android/build.gradle.kts. The
-        # runner image ships the Android SDK. Gradle fetches the platform and
-        # build tools itself once the licenses are accepted. `yes` ends with an
-        # error when sdkmanager stops reading, hence the `|| true`.
+      - name: Install the Android CLI
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;30.0.16248370"
+          apps/android/scripts/setup-cli.sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install the SDK, NDK, Rust targets and cargo-ndk
+        # Into the SDK the runner image ships, which ANDROID_HOME names. No
+        # emulators: the UI tests start their own.
+        run: apps/android/scripts/setup.sh --no-avds
       - uses: gradle/actions/setup-gradle@v4
       - name: Kotlin style
         working-directory: apps/android
@@ -149,21 +147,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-        with:
-          # The emulator on these runners is x86-64, unlike phones.
-          targets: x86_64-linux-android
       - uses: Swatinem/rust-cache@v2
-      - name: Install cargo-ndk
-        run: cargo install cargo-ndk --locked
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
-      - name: Install the NDK
-        # Must match `ndkVersion` in apps/android/build.gradle.kts.
+      - name: Install the Android CLI
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;30.0.16248370"
+          apps/android/scripts/setup-cli.sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install the SDK, NDK, Rust targets and cargo-ndk
+        # On these x86-64 runners this includes the Rust target for the
+        # emulator. The emulator itself comes from the step below.
+        run: apps/android/scripts/setup.sh --no-avds
       - uses: gradle/actions/setup-gradle@v4
       - name: Let the emulator use hardware virtualization
         # Gives every user access to /dev/kvm. Without it the emulator falls

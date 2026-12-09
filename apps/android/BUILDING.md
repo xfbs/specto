@@ -5,7 +5,13 @@
 - Rust 1.92 or newer, installed with [rustup](https://rustup.rs)
 - The
   [Android CLI](https://developer.android.com/tools/agents/android-cli/download),
-  the `android` command, which installs the Android SDK and manages emulators
+  the `android` command, which installs the Android SDK and manages emulators.
+  This puts it in `~/.local/bin`, which has to be on `PATH`:
+
+  ```sh
+  apps/android/scripts/setup-cli.sh
+  ```
+
 - A JDK, such as the OpenJDK package of a Linux distribution. Android Studio
   brings one too. To use that one from a terminal on macOS:
 
@@ -30,13 +36,11 @@ Then install the rest, from `apps/android`:
 just setup
 ```
 
-This runs `scripts/setup.sh`, which installs the system packages with the
-script of the same name at the root of the repository (see the desktop app's
-[BUILDING.md](../desktop/BUILDING.md)). Then it installs the SDK platform and
-the NDK that `build.gradle.kts` names, the Rust targets for Android and
-cargo-ndk, and creates the emulators for the UI tests: `medium_phone` and
-`medium_tablet`. Running it again installs only what is missing. With
-`--no-avds` it skips the emulators, whose system images take about 5 GB.
+This runs `scripts/setup.sh`, which installs the SDK platform and the NDK that
+`build.gradle.kts` names, the Rust targets for Android and cargo-ndk, and
+creates the emulators for the UI tests: `medium_phone` and `medium_tablet`.
+Running it again installs only what is missing. With `--no-avds` it skips the
+emulators, whose system images take about 5 GB.
 
 Gradle cross-compiles the Rust library and generates the Kotlin bindings as
 part of the build, so there is no separate Rust step. The app runs on Android
