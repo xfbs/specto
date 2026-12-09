@@ -6,6 +6,10 @@ list:
 setup:
   ./scripts/setup.sh
 
+# run checks
+check:
+  ./scripts/check.sh
+
 # run unit tests for core crates
 test:
   cargo test
