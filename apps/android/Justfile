@@ -28,3 +28,7 @@ test *args:
 # Removes the build output.
 clean:
     ./gradlew clean
+
+# Formats the Kotlin code and the build script with ktlint.
+format:
+    ./gradlew ktlintFormat

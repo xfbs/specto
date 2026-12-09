@@ -21,3 +21,8 @@ android *command:
 # run command for desktop app
 desktop *command:
   just -d apps/desktop {{command}}
+
+# format the rust and kotlin code
+format:
+  cargo fmt --all
+  just android format
