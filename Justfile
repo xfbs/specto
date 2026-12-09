@@ -10,9 +10,9 @@ setup:
 check:
   ./scripts/check.sh
 
-# run unit tests for core crates
+# run unit tests for core crates (just desktop test for the desktop app)
 test:
-  cargo test
+  cargo test --workspace --exclude specto-desktop
 
 # run command for android app
 android *command:

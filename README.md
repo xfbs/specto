@@ -121,11 +121,12 @@ just desktop test
 just android list
 ```
 
-The shared crates and the tools need only Rust 1.92 or newer:
+The shared crates and the tools need only Rust. Without the desktop app, which
+needs GTK, that is:
 
 ```sh
-cargo build --release
-cargo test --workspace
+cargo build --release --workspace --exclude specto-desktop
+cargo test --workspace --exclude specto-desktop
 ```
 
 The tests check saved files with qpdf where it is installed.
