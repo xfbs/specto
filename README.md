@@ -173,7 +173,11 @@ The tests check saved files with qpdf where it is installed.
   reference for edge cases of annotations and forms, and their appearance
 - [Rnote](https://github.com/flxzt/rnote): handwriting app in Rust with GTK 4,
   a reference for ink smoothing, stylus input and canvas performance
-- PDFCraft: PDF editor in Rust, in the style of Acrobat
+- [PDFCraft]: PDF editor in Rust, in the style of Acrobat
+- [Shelf](https://github.com/tn3w/Shelf): Android book reader app, implemented
+  in Kotlin and Rust.
+- [Episteme](https://github.com/Aryan-Raj3112/episteme): Multi-platform
+  (mobile) book reader app, implemented in Kotlin.
 
 ## License
 
