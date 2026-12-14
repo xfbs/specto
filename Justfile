@@ -16,11 +16,11 @@ test:
 
 # run command for android app
 android *command:
-  just -d apps/android {{command}}
+  just -d android {{command}}
 
 # run command for desktop app
 desktop *command:
-  just -d apps/desktop {{command}}
+  just -d desktop {{command}}
 
 # format the rust and kotlin code
 format:

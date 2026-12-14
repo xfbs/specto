@@ -36,7 +36,7 @@ The regression run and the test corpus are described in
 
 Puts copies of the test files for testing by hand in `target/test-files/`. It
 needs the corpus and qpdf. See
-[apps/desktop/TESTING.md](../apps/desktop/TESTING.md).
+[desktop/TESTING.md](../desktop/TESTING.md).
 
 ## uniffi-bindgen
 
@@ -46,5 +46,5 @@ the Android build.
 ## Elsewhere
 
 The desktop app's automated checks are in
-[apps/desktop/test-ui](../apps/desktop/test-ui), described in
-[apps/desktop/TESTING.md](../apps/desktop/TESTING.md).
+[desktop/test-ui](../desktop/test-ui), described in
+[desktop/TESTING.md](../desktop/TESTING.md).

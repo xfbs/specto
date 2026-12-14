@@ -4,13 +4,13 @@ How to build installable packages of the desktop app, and how a release is
 made.
 
 The app ID is `net.xfbs.specto` and the name is "Specto". Both are set in
-`apps/desktop/src/main.rs`, and repeated in the file names and contents in
-`apps/desktop/data/` and `packaging/flatpak/`, and in
-`apps/desktop/test-ui/check.py`.
+`desktop/src/main.rs`, and repeated in the file names and contents in
+`desktop/data/` and `packaging/flatpak/`, and in
+`desktop/test-ui/check.py`.
 
 ## Shared files
 
-In `apps/desktop/data/`, used by every Linux package:
+In `desktop/data/`, used by every Linux package:
 
 - `net.xfbs.specto.desktop`: the launcher entry, which also registers the app
   for PDF files ("Open With")
@@ -23,8 +23,8 @@ In `apps/desktop/data/`, used by every Linux package:
 Check them with:
 
 ```sh
-desktop-file-validate apps/desktop/data/net.xfbs.specto.desktop
-appstreamcli validate apps/desktop/data/net.xfbs.specto.metainfo.xml
+desktop-file-validate desktop/data/net.xfbs.specto.desktop
+appstreamcli validate desktop/data/net.xfbs.specto.metainfo.xml
 ```
 
 ## Flatpak
@@ -63,8 +63,8 @@ To check the installed Flatpak automatically, in a headless session with its
 own document portal:
 
 ```sh
-XDG_RUNTIME_DIR=$(mktemp -d /tmp/rt.XXXX) apps/desktop/test-ui/run.sh \
-  python3 -I apps/desktop/test-ui/check-flatpak.py
+XDG_RUNTIME_DIR=$(mktemp -d /tmp/rt.XXXX) desktop/test-ui/run.sh \
+  python3 -I desktop/test-ui/check-flatpak.py
 ```
 
 ## Releases
@@ -79,16 +79,16 @@ attaches them to a GitHub release with their checksums. The notes of the
 release are the version's section of [CHANGELOG.md](../CHANGELOG.md), with a
 link to the commits since the release before. The Android build needs the
 release key as secrets of the repository
-([apps/android/BUILDING.md](../apps/android/BUILDING.md)).
+([android/BUILDING.md](../android/BUILDING.md)).
 
 1. Set the version in the file `VERSION`, which both apps show.
 2. In `CHANGELOG.md`, turn the heading "Unreleased" into the version and the
    date, such as "0.2 (2026-11-18)", and start a new "Unreleased" above it.
-3. In `apps/desktop/data/net.xfbs.specto.metainfo.xml`, add a release entry
+3. In `desktop/data/net.xfbs.specto.metainfo.xml`, add a release entry
    with that version and the date on top of the others. Its description is a
    sentence or two for software centers, from the changelog.
 4. Retake the screenshot if the window changed, with
-   `apps/desktop/test-ui/readme-screenshot.sh`.
+   `desktop/test-ui/readme-screenshot.sh`.
 5. Commit, tag and push:
 
    ```sh
@@ -119,7 +119,7 @@ packaging/flatpak/flathub.sh "$tag" "$(git rev-parse "$tag^{commit}")" ../flathu
 flatpak run --filesystem="$(realpath ../flathub-specto)" --command=flatpak-builder-lint \
     org.flatpak.Builder manifest ../flathub-specto/net.xfbs.specto.yml
 flatpak run --filesystem="$PWD" --command=flatpak-builder-lint \
-    org.flatpak.Builder appstream apps/desktop/data/net.xfbs.specto.metainfo.xml
+    org.flatpak.Builder appstream desktop/data/net.xfbs.specto.metainfo.xml
 ```
 
 The first time, the two files go into a pull request against the new-pr branch

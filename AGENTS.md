@@ -45,7 +45,7 @@
 ## Kotlin comments
 
 - Wrap code and comments at 100 columns.
-- Format with ktlint after a change. Run it from `apps/android`:
+- Format with ktlint after a change. Run it from `android`:
 
   ```sh
   ./gradlew ktlintFormat

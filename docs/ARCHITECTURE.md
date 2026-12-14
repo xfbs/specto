@@ -472,9 +472,9 @@ and the threads there](android.drawio.svg)
   the original state, and redoing walks forward through the same states.
 - **Desktop end to end.** Checks drive the app in a headless compositor, at
   several scales, in CI (see
-  [apps/desktop/TESTING.md](../apps/desktop/TESTING.md)).
+  [desktop/TESTING.md](../desktop/TESTING.md)).
 - **Android.** Kotlin unit tests in CI, and Compose UI tests on an emulator
-  (see [apps/android/TESTING.md](../apps/android/TESTING.md)).
+  (see [android/TESTING.md](../android/TESTING.md)).
 
 ## Planned
 

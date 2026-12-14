@@ -3,7 +3,7 @@ name: Release
 # A tag such as v0.1 builds the apps and publishes them as a GitHub release:
 # the Flatpak of the desktop app for both architectures, and the signed APK of
 # the Android app. packaging/README.md says how to make a release, and
-# apps/android/BUILDING.md what the Android build needs.
+# android/BUILDING.md what the Android build needs.
 on:
   push:
     tags: ["v*"]
@@ -34,7 +34,7 @@ jobs:
             echo "::error::The tag is $GITHUB_REF_NAME, but VERSION has $version"
             exit 1
           fi
-          if ! grep -q "<release version=\"$version\"" apps/desktop/data/net.xfbs.specto.metainfo.xml; then
+          if ! grep -q "<release version=\"$version\"" desktop/data/net.xfbs.specto.metainfo.xml; then
             echo "::error::The metainfo has no release entry for $version"
             exit 1
           fi
@@ -126,7 +126,7 @@ jobs:
             echo "storePassword=$(escaped "$STORE_PASSWORD")"
             echo "keyAlias=$(escaped "$KEY_ALIAS")"
             echo "keyPassword=$(escaped "$KEY_PASSWORD")"
-          } > apps/android/keystore.properties
+          } > android/keystore.properties
       - name: Install Rust
         # The toolchain that rust-toolchain.toml names, with its components and
         # targets. The runner image has rustup.
@@ -138,18 +138,18 @@ jobs:
           java-version: 21
       - name: Install the Android CLI
         run: |
-          apps/android/scripts/setup-cli.sh
+          android/scripts/setup-cli.sh
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Install the SDK, NDK, Rust targets and cargo-ndk
-        run: apps/android/scripts/setup.sh --no-avds
+        run: android/scripts/setup.sh --no-avds
       - uses: gradle/actions/setup-gradle@v4
       - name: Build
-        working-directory: apps/android
+        working-directory: android
         run: ./gradlew testDebugUnitTest assembleRelease
       - name: Check the signature
         # The APK must verify, and not with a debug key.
         run: |
-          apk=$(ls apps/android/build/outputs/apk/release/*.apk)
+          apk=$(ls android/build/outputs/apk/release/*.apk)
           apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)
           "$apksigner" verify --print-certs "$apk" | tee certs.txt
           if grep -q "Android Debug" certs.txt; then

@@ -8,8 +8,8 @@ on:
   push:
     branches: [main]
     paths:
-      - apps/android/res/values/strings.xml
-      - apps/desktop/po/specto.pot
+      - android/res/values/strings.xml
+      - desktop/po/specto.pot
       - crowdin.yml
   # "Run workflow" in the Actions tab: fetches the translations and opens a
   # pull request with them.

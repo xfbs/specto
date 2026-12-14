@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Makes the files for testing the apps by hand (apps/desktop/TESTING.md) in
+# Makes the files for testing the apps by hand (desktop/TESTING.md) in
 # target/test-files/: copies of the corpus test files, so saving doesn't
 # change the corpus, plus an encrypted file and one over 64 MB.
 #

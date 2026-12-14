@@ -48,7 +48,7 @@ jobs:
       - name: Translation template
         # Crowdin gets its strings from the template, so it has to match the
         # code.
-        run: apps/desktop/po/update-pot.sh --check
+        run: desktop/po/update-pot.sh --check
 
   # Keep these in sync with scripts/check.sh.
   deny:
@@ -62,7 +62,7 @@ jobs:
 
   desktop:
     # The desktop app in a headless compositor, driven over D-Bus: see
-    # apps/desktop/test-ui/check.py. At scale 1, fractional and HiDPI.
+    # desktop/test-ui/check.py. At scale 1, fractional and HiDPI.
     runs-on: ubuntu-latest
     container: fedora:45
     steps:
@@ -70,7 +70,7 @@ jobs:
         run: |
           dnf install -y git
       - uses: actions/checkout@v4
-      - run: apps/desktop/scripts/setup.sh
+      - run: desktop/scripts/setup.sh
       - name: Install Rust
         # rustup, then the toolchain that rust-toolchain.toml names, with its
         # components and targets.
@@ -83,19 +83,19 @@ jobs:
         id: build
         run: cargo build -p specto-desktop
       - name: Scale 1
-        run: apps/desktop/test-ui/run.sh python3 -I apps/desktop/test-ui/check.py
+        run: desktop/test-ui/run.sh python3 -I desktop/test-ui/check.py
         env:
           SPECTO_CHECK_OUT: check-out/1
       - name: Scale 1.25
         # Run even if an earlier scale failed: each says something different.
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: apps/desktop/test-ui/run.sh python3 -I apps/desktop/test-ui/check.py
+        run: desktop/test-ui/run.sh python3 -I desktop/test-ui/check.py
         env:
           SPECTO_SCALE: "1.25"
           SPECTO_CHECK_OUT: check-out/1.25
       - name: Scale 2
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: apps/desktop/test-ui/run.sh python3 -I apps/desktop/test-ui/check.py
+        run: desktop/test-ui/run.sh python3 -I desktop/test-ui/check.py
         env:
           SPECTO_SCALE: "2"
           SPECTO_CHECK_OUT: check-out/2
@@ -127,18 +127,18 @@ jobs:
           java-version: 21
       - name: Install the Android CLI
         run: |
-          apps/android/scripts/setup-cli.sh
+          android/scripts/setup-cli.sh
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Install the SDK, NDK, Rust targets and cargo-ndk
         # Into the SDK the runner image ships, which ANDROID_HOME names. No
         # emulators: the UI tests start their own.
-        run: apps/android/scripts/setup.sh --no-avds
+        run: android/scripts/setup.sh --no-avds
       - uses: gradle/actions/setup-gradle@v4
       - name: Kotlin style
-        working-directory: apps/android
+        working-directory: android
         run: ./gradlew ktlintCheck
       - name: Build and unit tests
-        working-directory: apps/android
+        working-directory: android
         run: ./gradlew assembleDebug testDebugUnitTest assembleRelease
 
   android-ui:
@@ -168,12 +168,12 @@ jobs:
           java-version: 21
       - name: Install the Android CLI
         run: |
-          apps/android/scripts/setup-cli.sh
+          android/scripts/setup-cli.sh
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Install the SDK, NDK, Rust targets and cargo-ndk
         # On these x86-64 runners this includes the Rust target for the
         # emulator. The emulator itself comes from the step below.
-        run: apps/android/scripts/setup.sh --no-avds
+        run: android/scripts/setup.sh --no-avds
       - uses: gradle/actions/setup-gradle@v4
       - name: Let the emulator use hardware virtualization
         # Gives every user access to /dev/kvm. Without it the emulator falls
@@ -193,12 +193,12 @@ jobs:
           profile: ${{ matrix.profile }}
           # The app's own animations are part of what is tested.
           disable-animations: false
-          working-directory: apps/android
+          working-directory: android
           script: ./gradlew connectedDebugAndroidTest -Pspecto.abis=x86_64
       - name: Keep the test report
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: android-ui-test-report-${{ matrix.profile }}
-          path: apps/android/build/reports/androidTests/connected/
+          path: android/build/reports/androidTests/connected/
 

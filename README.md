@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="apps/desktop/data/icons/net.xfbs.specto.svg" width="128" height="128" alt="">
+  <img src="desktop/data/icons/net.xfbs.specto.svg" width="128" height="128" alt="">
 </p>
 
 <h1 align="center">Specto</h1>
@@ -9,16 +9,16 @@
 </p>
 
 <p align="center">
-  <a href="apps/desktop/README.md">Desktop</a> ·
-  <a href="apps/android/README.md">Android</a> ·
+  <a href="desktop/README.md">Desktop</a> ·
+  <a href="android/README.md">Android</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
   <a href="#translations">Help translate</a>
 </p>
 
 <p align="center">
-  <img src="apps/desktop/screenshot.png" width="60%" alt="Specto on the desktop: two pages side by side, with the table of contents in the sidebar">
+  <img src="desktop/screenshot.png" width="60%" alt="Specto on the desktop: two pages side by side, with the table of contents in the sidebar">
   &nbsp;
-  <img src="apps/android/screenshot-phone.png" width="21%" alt="Specto on a phone: a page of a manual, the page number, and a strip of page thumbnails along the bottom">
+  <img src="android/screenshot-phone.png" width="21%" alt="Specto on a phone: a page of a manual, the page number, and a strip of page thumbnails along the bottom">
 </p>
 
 ## Why?
@@ -77,8 +77,8 @@ testing.
 ## Status
 
 Both apps are usable as PDF viewers and light editors. What each one does is
-listed in its features file, for the [desktop](apps/desktop/FEATURES.md) and
-for [Android](apps/android/FEATURES.md). What changed in each release is in the
+listed in its features file, for the [desktop](desktop/FEATURES.md) and
+for [Android](android/FEATURES.md). What changed in each release is in the
 [changelog](CHANGELOG.md), and what is planned in the architecture's
 [Planned](docs/ARCHITECTURE.md#planned) section.
 
@@ -101,9 +101,9 @@ If your language is missing, or you would rather report a mistake than fix it,
 
 Each app has its own instructions, with what to install first:
 
-- [Building the desktop app](apps/desktop/BUILDING.md): Fedora, Debian,
+- [Building the desktop app](desktop/BUILDING.md): Fedora, Debian,
   Ubuntu and macOS, and the Flatpak
-- [Building the Android app](apps/android/BUILDING.md): phones and emulators
+- [Building the Android app](android/BUILDING.md): phones and emulators
 
 With [just](https://just.systems), the common steps are short commands from
 the repository root. `just --list` shows them, and each app has its own:
@@ -135,9 +135,9 @@ The tests check saved files with qpdf where it is installed.
 
 - [`crates/`](crates/README.md): the shared Rust core, which does the
   rendering, page layout, text, editing and saving
-- [`apps/desktop`](apps/desktop/README.md): the desktop app, in Rust with GTK 4
+- [`desktop`](desktop/README.md): the desktop app, in Rust with GTK 4
   and libadwaita
-- [`apps/android`](apps/android/README.md): the Android app, in Kotlin with
+- [`android`](android/README.md): the Android app, in Kotlin with
   Jetpack Compose
 - [`tools/`](tools/README.md): development tools, such as the specto
   command-line tool
@@ -152,11 +152,11 @@ The tests check saved files with qpdf where it is installed.
   pipeline, how the apps plug in
 - [Decisions](docs/DECISIONS.md): technology choices, the alternatives
   considered, and open questions
-- [Specto Desktop Features](apps/desktop/FEATURES.md) and
-  [Specto Android Features](apps/android/FEATURES.md): what each app does
+- [Specto Desktop Features](desktop/FEATURES.md) and
+  [Specto Android Features](android/FEATURES.md): what each app does
 - [Changelog](CHANGELOG.md): what changed in each release
-- [Specto Desktop Testing](apps/desktop/TESTING.md) and
-  [Specto Android Testing](apps/android/TESTING.md): testing each app, by hand
+- [Specto Desktop Testing](desktop/TESTING.md) and
+  [Specto Android Testing](android/TESTING.md): testing each app, by hand
   and automated
 
 ## Similar projects
