@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: specto\n"
 "Report-Msgid-Bugs-To: https://github.com/xfbs/specto/issues\n"
-"PO-Revision-Date: 2026-11-17 23:16\n"
+"PO-Revision-Date: 2026-12-14 11:21\n"
 "Last-Translator: \n"
 "Language-Team: Dutch\n"
 "Language: nl_NL\n"
@@ -13,7 +13,7 @@ msgstr ""
 "X-Crowdin-Project: specto\n"
 "X-Crowdin-Project-ID: 947337\n"
 "X-Crowdin-Language: nl\n"
-"X-Crowdin-File: /apps/desktop/po/specto.pot\n"
+"X-Crowdin-File: /desktop/po/specto.pot\n"
 "X-Crowdin-File-ID: 15\n"
 
 #. Translators: {apache} and {mit} are the names of the two licenses,
@@ -339,7 +339,7 @@ msgstr "Onderwerp"
 
 #: src/properties.rs:41
 msgid "Keywords"
-msgstr "Steekwoorden"
+msgstr "Trefwoorden"
 
 #. Translators: the program a document was written in.
 #: src/properties.rs:43
@@ -448,7 +448,7 @@ msgstr "Wissen"
 
 #: src/signatures.rs:356
 msgid "Sign with the mouse or the touchpad"
-msgstr "Ondertekenen met de muis of het touchpad"
+msgstr "Ondertekenen met muis of touchpad"
 
 #: src/signatures.rs:364
 msgid "Draw"
@@ -521,7 +521,7 @@ msgstr "Nieuwe handtekening"
 
 #: src/window.rs:148
 msgid "Open a PDF"
-msgstr "Open een PDF"
+msgstr "PDF-bestand openen"
 
 #: src/window.rs:149
 msgid "Drop a file here or choose one"
@@ -666,7 +666,7 @@ msgstr "“{name}” is door een ander programma gewijzigd. Opnieuw laden gooit 
 
 #: src/window/files.rs:335
 msgid "_Reload"
-msgstr "Opnieuw _laden"
+msgstr "Op_nieuw laden"
 
 #: src/window/files.rs:415
 msgid "File Changed on Disk"
@@ -679,7 +679,7 @@ msgstr "“{name}” is door een ander programma gewijzigd nadat het werd geopen
 
 #: src/window/files.rs:423
 msgid "_Save Anyway"
-msgstr "_Toch opslaan"
+msgstr "Toch _opslaan"
 
 #: src/window/files.rs:519
 #, rust-format
@@ -719,7 +719,7 @@ msgstr "“{name}” bevat niet-opgeslagen wijzigingen. Niet-opgeslagen wijzigin
 
 #: src/window/files.rs:757
 msgid "_Discard"
-msgstr "_Weggooien"
+msgstr "_Negeren"
 
 #: src/window/files.rs:779
 msgid "Open PDF"

@@ -14,9 +14,9 @@
     <string name="open">Openen</string>
     <string name="save">Opslaan</string>
     <string name="save_as">Opslaan als</string>
-    <string name="discard">Weggooien</string>
+    <string name="discard">Negeren</string>
     <string name="delete">Verwijderen</string>
-    <string name="share">delen</string>
+    <string name="share">Delen</string>
     <string name="select_all">Alles selecteren</string>
     <!-- Describes the ⋮ button to screen readers. -->
     <string name="more">Meer</string>
@@ -155,7 +155,7 @@
         <item quantity="other">%d geselecteerd</item>
     </plurals>
     <string name="clear_selection">Selectie wissen</string>
-    <string name="rotate_left">Linksom roteren left</string>
+    <string name="rotate_left">Linksom roteren</string>
     <string name="rotate_right">Rechtsom roteren</string>
     <string name="delete_pages">Pagina\'s verwijderen</string>
     <string name="unsaved_title">Wijzigingen opslaan?</string>
@@ -176,7 +176,7 @@
     <string name="property_title">Titel</string>
     <string name="property_author">Auteur</string>
     <string name="property_subject">Onderwerp</string>
-    <string name="property_keywords">Steekwoorden</string>
+    <string name="property_keywords">Trefwoorden</string>
     <string name="property_creator">Aangemaakt met</string>
     <string name="property_producer">PDF-producent</string>
     <string name="property_created">Aangemaakt</string>
@@ -197,10 +197,10 @@
     <!-- Settings. -->
     <string name="setting_keep_screen_on">Scherm aan houden</string>
     <plurals name="setting_keep_screen_on_detail">
-        <item quantity="one">Wanneer een document geopend is, gedurende %d minuut na de laatste aanraking</item>
-        <item quantity="other">Wanneer een document geopend is, gedurende %d minuten na de laatste aanraking</item>
+        <item quantity="one">%d minuut na de laatste aanraking, zolang een document open is</item>
+        <item quantity="other">%d minuten na de laatste aanraking, zolang een document open is</item>
     </plurals>
-    <string name="setting_volume_keys">Volumeknoppen slaan de pagina\'s om</string>
+    <string name="setting_volume_keys">Pagina\'s omslaan met volumeknoppen</string>
     <string name="setting_volume_keys_detail">Volume omlaag gaat vooruit, volume omhoog gaat terug</string>
     <string name="crash_log">Crash-logboek</string>
     <string name="crash_log_empty">Tot nu toe is er niets misgegaan</string>
