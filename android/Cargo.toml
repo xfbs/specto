@@ -26,6 +26,7 @@ uniffi.workspace = true
 [target.'cfg(target_os = "android")'.dependencies]
 # Direct `Bitmap` access for the JNI tile path (see src/jni.rs).
 ndk = { version = "0.9", features = ["bitmap"] }
+# The version ndk uses, which takes the JNI pointers in `Bitmap::from_jni`.
 jni-sys = "0.3"
 
 [lints]

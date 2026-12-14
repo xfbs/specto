@@ -350,8 +350,8 @@ fn image_object(doc: &mut Document, image: &specto_annot::StampImage) -> ObjectI
 }
 
 fn real(v: f64) -> Object {
-    // Three decimals are a thousandth of a point, and f32 is what lopdf holds.
-    Object::Real(((v * 1000.0).round() / 1000.0) as f32)
+    // Three decimals are a thousandth of a point.
+    Object::Real((v * 1000.0).round() / 1000.0)
 }
 
 fn color(c: Color) -> Object {

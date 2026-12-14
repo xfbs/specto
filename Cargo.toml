@@ -7,7 +7,7 @@ default-members = ["crates/*", "tools/*"]
 # The version of the crates. The apps have their own, in the file VERSION.
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.92" # what hayro 0.9 requires
+rust-version = "1.92" # what hayro 0.10 requires
 license = "MIT OR Apache-2.0"
 
 [workspace.dependencies]
@@ -25,10 +25,10 @@ specto-write = { path = "crates/write", version = "0.1.0" }
 specto-store = { path = "crates/store", version = "0.1.0" }
 
 # shared dependencies
-hayro = "0.9"
+hayro = "0.10"
 anyhow = "1"
 thiserror = "2"
-uniffi = "0.32"
+uniffi = "0.33"
 clap = { version = "4", features = ["derive"] }
 # PNG only, which keeps the decoders of other image formats out of the build.
 image = { version = "0.25", default-features = false, features = ["png"] }

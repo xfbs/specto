@@ -221,7 +221,7 @@ fn acro_form(doc: &Document) -> Option<&Dictionary> {
 fn number(object: &Object) -> Option<f64> {
     match object {
         Object::Integer(i) => Some(*i as f64),
-        Object::Real(r) => Some(f64::from(*r)),
+        Object::Real(r) => Some(*r),
         _ => None,
     }
 }
@@ -618,11 +618,11 @@ fn text_appearance(
     let mut dict = dictionary! {
         "Type" => "XObject",
         "Subtype" => "Form",
-        "BBox" => vec![0.into(), 0.into(), Object::Real(w as f32), Object::Real(h as f32)],
+        "BBox" => vec![0.into(), 0.into(), Object::Real(w), Object::Real(h)],
         "Resources" => dictionary! { "Font" => fonts },
     };
     if let Some(matrix) = matrix {
-        let numbers: Vec<Object> = matrix.iter().map(|&v| Object::Real(v as f32)).collect();
+        let numbers: Vec<Object> = matrix.iter().map(|&v| Object::Real(v)).collect();
         dict.set("Matrix", numbers);
     }
     Some(Stream::new(dict, bytes))

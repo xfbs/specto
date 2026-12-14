@@ -7,7 +7,7 @@ license.workspace = true
 description = "Read access to PDF structure for Specto: opening, metadata, outline, links and page labels"
 
 [dependencies]
-hayro-syntax = "0.9"
+hayro-syntax = "0.10"
 memmap2 = "0.9"
 serde.workspace = true
 specto-geom.workspace = true
